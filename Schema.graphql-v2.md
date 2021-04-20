@@ -1,3 +1,4 @@
+--Productos
 type Categoria @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
 	@key(name:"hijos" fields:["categoriaPadreID"])
 	@key(name:"padre" fields:["id"]){
@@ -40,6 +41,7 @@ type CaracteristicasProducto @model (timestamps:{createdAt: "creado", updatedAt:
 	precioAdicional: String!
 }
 
+--Clientes
 type Cliente @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
 	@key(name:"porCliente" fields:["id"])
 	@key(name:"porEmail" fields:["email"])
