@@ -1,4 +1,5 @@
-`type Categoria @model
+`
+type Categoria @model
 	@key(name:"hijos" fields:["categoriaPadreID"])
 	@key(name:"padre" fileds:["id"]){
 	id: ID!
@@ -36,4 +37,5 @@ type CaracteristicasProducto @model(queries: null)
 	productoID: ID!
 	caracteristica: Caracteristica! @connection(fields: ["caracteristicaID"])
 	producto: Producto! @connection(fields: ["productoID"])
-}`
+}
+`
