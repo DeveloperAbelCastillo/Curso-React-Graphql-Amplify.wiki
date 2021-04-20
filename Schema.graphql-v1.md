@@ -1,3 +1,4 @@
+--Productos
 type Categoria @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
 	@key(name:"hijos" fields:["categoriaPadreID"])
 	@key(name:"padre" fields:["id"]){
