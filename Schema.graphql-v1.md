@@ -1,6 +1,6 @@
-type Categoria @model
-@key(name:"hijos" fields:["categoriaPadreID"])
-	@key(name:"padre" fileds:["id"]){
+type Categoria @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
+	@key(name:"hijos" fields:["categoriaPadreID"])
+	@key(name:"padre" fields:["id"]){
 	id: ID!
 	titulo: String!
 	categoriaPadreID: ID
@@ -8,7 +8,7 @@ type Categoria @model
 	categoriaPadre: Categoria @connection(keyName:"padre", fields:["categoriaPadreID"])
 }
 
-type Caracteristica @model
+type Caracteristica @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
 	@key(name:"hijos" fields:["caracteristicaPadreID"])
 	@key(name:"padre" fields:["id"]){
 	id: ID!
@@ -20,7 +20,7 @@ type Caracteristica @model
 	productos: [CaracteristicasProducto] @connection(keyName:"porCaracteristica", fields: ["id"])
 }
 
-type Producto @model{
+type Producto @model (timestamps:{createdAt: "creado", updatedAt: "modificado"}){
 	id: ID!
 	titulo: String!
 	descripcion: String!
@@ -28,7 +28,7 @@ type Producto @model{
 	caracteristicas: [CaracteristicasProducto] @connection(keyName:"porProducto", fields:["id"])
 }
 
-type CaracteristicasProducto @model(queries: null)
+type CaracteristicasProducto @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
 	@key(name:"porProducto" fields:["productoID"])
 	@key(name:"porCaracteristica" fields:["caracteristicaID"]){
 	id: ID!
