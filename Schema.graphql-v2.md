@@ -43,7 +43,6 @@ type CaracteristicasProducto @model (timestamps:{createdAt: "creado", updatedAt:
 
 --Clientes
 type Cliente @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
-	@key(name:"porCliente" fields:["id"])
 	@key(name:"porEmail" fields:["email"])
 	@key(name:"porTelefono" fields:["telefono"]){
 	id: ID!
@@ -60,7 +59,7 @@ type Compra @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
 	costoTotal: String!
 	productos: [Producto] @connection(keyName="porCompra" fields:["id"])
 	clienteID: ID!
-	cliente: Cliente! @connection(keyName="porCliente" fields:["clienteID"])
+	cliente: Cliente! @connection(fields:["clienteID"])
 }
 
 type ProductosCompra @model (timestamps:{createdAt: "creado", updatedAt: "modificado"})
